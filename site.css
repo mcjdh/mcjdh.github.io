@@ -1,0 +1,210 @@
+:root {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    --white: #f5f6f6;
+    --silver: #bcc0c2;
+    --line: #424649;
+    color: var(--white);
+    background: #0c0d0e radial-gradient(ellipse at center, #1b1d1f, #0c0d0e 78%);
+    font: 100%/1.55 "Lucida Console", Monaco, "Courier New", monospace;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+}
+
+/* Static CRT scanlines. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 10%) 3px 4px);
+}
+
+main {
+    width: min(29rem, 88vw);
+    padding: clamp(2rem, 6vh, 4rem) 0;
+    text-align: center;
+}
+
+.art {
+    margin: 0 auto;
+    color: var(--white);
+    text-align: left;
+    font: bold 1em/1 "Courier New", monospace;
+    white-space: pre;
+    text-shadow: 0 0 6px #ffffff55;
+}
+
+.art span { color: #969b9e; }
+.extra-life { width: 20ch; font-size: min(5vw, 1.15rem); }
+.orbit { width: 21ch; }
+.terminal { width: 19ch; }
+
+h1 {
+    margin: .08em 0 .18em;
+    font: bold min(23vw, 7.5rem)/1.1 "Courier New", monospace;
+    letter-spacing: -.07em;
+    text-indent: -.07em;
+    text-shadow: 0 0 .045em #ffffff77, 0 0 .28em #ffffff38;
+}
+
+p {
+    margin: 0 0 1.75rem;
+    color: #d6d9db;
+    text-wrap: balance;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-block: 1px solid var(--line);
+}
+
+a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* Reserve six lines for both drawings to align the link labels. */
+    grid-template-rows: 6em auto auto;
+    align-items: center;
+    align-content: start;
+    padding: 1.25rem min(1.5vw, .5rem);
+    font-size: min(3.125vw, 1rem);
+    color: var(--silver);
+    text-decoration: none;
+}
+
+strong {
+    margin: .9rem 0 .2rem;
+    color: var(--white);
+    font-size: 1.125rem;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+strong span { display: inline-block; }
+a > span { font-size: .875rem; text-wrap: balance; }
+a:is(:hover, :focus-visible) {
+    background: #ffffff0a;
+    color: white;
+    text-shadow: 0 0 8px #ffffff66;
+}
+
+:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.landscape {
+    width: fit-content;
+    margin: 2rem auto 0;
+    color: #969b9e;
+    text-align: left;
+    font: min(2.6vw, .86rem)/1.05 "Courier New", monospace;
+}
+
+.landscape span {
+    color: var(--white);
+    text-shadow: 0 0 6px white;
+}
+
+#night-hop {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--silver);
+    font-size: .875rem;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    column-gap: clamp(.5rem, 3vw, 1.25rem);
+    padding-top: .5rem;
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#game-title {
+    margin: 0;
+    color: var(--white);
+    font-size: 1rem;
+    text-align: left;
+}
+
+#night-hop button {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#night-hop button:enabled:is(:hover, :focus-visible), .scoreboard b { color: var(--white); }
+#pause { min-height: 44px; min-width: max(44px, 6ch); text-decoration: underline; }
+#pause:disabled { visibility: hidden; }
+#hop { display: block; width: 100%; }
+#hop > span { pointer-events: none; }
+
+.field {
+    display: block;
+    position: relative;
+    height: 8em;
+    overflow: hidden;
+    border-bottom: 1px solid var(--silver);
+    text-align: left;
+    font: bold min(2.95vw, .97rem)/1 "Courier New", monospace;
+}
+
+.field span { white-space: pre; }
+#cat, #stump, .grass { position: absolute; bottom: 0; left: 0; }
+#cat { left: 8%; color: var(--white); text-shadow: 0 0 5px #ffffff66; }
+#stump { width: 100%; transform: translateX(76%); color: #d6d9db; }
+.grass { color: #777b7d; font-size: .8em; }
+
+/* Reserve two lines so a longer hint never moves the play area. */
+#hint {
+    display: grid;
+    place-items: center;
+    min-height: 3.1em;
+    padding: .5rem 0;
+    text-wrap: balance;
+}
+
+@media (max-width: 23rem) {
+    .scoreboard { grid-template-columns: auto auto; justify-content: space-between; }
+    .scoreboard span { grid-row: 2; text-align: left; }
+    #pause { grid-column: 2; grid-row: 1; justify-self: end; }
+}
+
+@media (max-width: 16rem) {
+    #hint { min-height: 4.65em; }
+}
+
+@media (max-width: 22rem) {
+    nav { grid-template-columns: 1fr; }
+    a { font-size: min(5vw, 1rem); }
+    a + a { border-top: 1px solid var(--line); }
+}
+
+@media (min-width: 30rem) and (max-height: 52rem) {
+    main { padding-block: 1.25rem; }
+    .extra-life { font-size: 1rem; }
+    h1 { font-size: 6.25rem; }
+    p { margin-bottom: 1.25rem; }
+    a { padding-block: .875rem; }
+    .landscape { margin-top: 1.25rem; font-size: min(2.6vw, .8125rem); }
+}
+
+@media (forced-colors: active) {
+    body::after { display: none; }
+}

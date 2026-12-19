@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#000000"/>
-  <text x="16" y="20" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#f0f8ff">oTo</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="48" height="48">
+  <rect width="16" height="16" rx="3" fill="#101214"/>
+  <path fill="#f5f6f6" d="M2 4h2v1h1V4h3v1h2V4h3v1h1v7h-2V6H9v6H7V6H4v6H2Z"/>
 </svg>
